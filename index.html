@@ -1,100 +1,290 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Prácticas y simuladores gratuitos para aprender electrónica paso a paso.">
-  <title>Laboratorio Eléctrico | Aprende practicando</title>
-  <style>
-    :root { color-scheme: light; --ink:#10233f; --muted:#52647c; --blue:#1455d9; --pale:#eef4ff; --line:#dce5f2; }
-    * { box-sizing:border-box; }
-    body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; }
-    a { color:var(--blue); }
-    .wrap { max-width:1100px; margin:auto; padding:0 24px; }
-    header { border-bottom:1px solid var(--line); background:#fff; }
-    nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { color:var(--ink); font-weight:750; text-decoration:none; letter-spacing:-.03em; font-size:1.15rem; }
-    nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:22px; margin:0; padding:0; }
-    nav a { text-decoration:none; font-weight:600; color:var(--muted); }
-    .hero { padding:82px 0 70px; background:linear-gradient(135deg,#f3f7ff,#fff 70%); }
-    .eyebrow { color:var(--blue); font-weight:750; text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; }
-    h1 { max-width:760px; margin:12px 0 18px; font-size:clamp(2.5rem,6vw,4.6rem); line-height:1.04; letter-spacing:-.055em; }
-    .hero p { max-width:650px; color:var(--muted); font-size:1.15rem; }
-    .button { display:inline-block; margin-top:14px; padding:12px 18px; border-radius:10px; background:var(--blue); color:white; text-decoration:none; font-weight:700; }
-    section { padding:58px 0; }
-    h2 { margin:0 0 10px; font-size:2rem; letter-spacing:-.03em; }
-    .lead { max-width:700px; color:var(--muted); margin:0 0 26px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
-    .card { border:1px solid var(--line); border-radius:16px; padding:22px; background:white; }
-    .card h3 { margin:0 0 8px; font-size:1.15rem; }
-    .card p { color:var(--muted); margin:0 0 14px; }
-    .tag { display:inline-block; background:var(--pale); color:#204da8; border-radius:999px; padding:4px 10px; font-size:.8rem; font-weight:700; margin-bottom:12px; }
-    .practice { background:#f7f9fc; }
-    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; counter-reset:step; }
-    .step { border-left:3px solid var(--blue); padding:4px 16px; }
-    .step h3 { margin:0 0 6px; }
-    .step p { margin:0; color:var(--muted); }
-    .note { border-radius:14px; padding:18px 20px; background:#fff8e6; border:1px solid #f1dfab; color:#5f4b16; }
-    footer { border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:.9rem; }
-    @media(max-width:650px) { nav { align-items:flex-start; flex-direction:column; padding:16px 0; } nav ul { gap:12px 16px; } .hero { padding:56px 0; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio Eléctrico</title>
+<meta name="claude:search" content="Página web de presentación de la app Android Laboratorio Eléctrico, un simulador educativo para aprender instalaciones eléctricas de vivienda, cuadro eléctrico, polímetro y motor trifásico según el REBT. Muestra una captura del móvil, lo que se aprende, cómo funciona, preguntas frecuentes y contacto. Estilo oscuro con amarillo de bombilla y colores de cable.">
+<meta name="description" content="Aprende electricidad montando de verdad, sin riesgo: instalaciones de vivienda, cuadro eléctrico, tester y motor trifásico según el REBT. App Android gratis y sin anuncios.">
+<meta property="og:title" content="Laboratorio Eléctrico">
+<meta property="og:description" content="Monta, simula y aprende instalaciones eléctricas en tu móvil.">
+<meta property="og:image" content="img/cabecera.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2433'/%3E%3Ccircle cx='32' cy='27' r='16' fill='none' stroke='%23f4b63f' stroke-width='5'/%3E%3Cpath d='M35 15 25 30h7l-3 12 10-16h-7z' fill='%23f4b63f'/%3E%3Crect x='24' y='46' width='16' height='4' rx='2' fill='%23cfd6e2'/%3E%3Crect x='26' y='52' width='12' height='4' rx='2' fill='%23cfd6e2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151c28;--bg2:#1c2534;--bg3:#232e40;--ink:#eef2f7;--soft:#a9b5c6;--amber:#f4b63f;--brown:#9a5a2c;--blue:#2f7fe0;--ye:#e8d23a;--gr:#3aa654;--line:#2e3a4e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--amber)}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.grid-bg{background-color:var(--bg2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+
+/* barra superior */
+header{position:sticky;top:0;z-index:5;background:rgba(21,28,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:19px}
+.brand svg{width:34px;height:34px;flex:none}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--bg3)}
+@media(max-width:720px){nav{display:none}}
+
+/* portada */
+.hero{padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.hero-txt{padding-bottom:64px;align-self:center}
+.hero h1 span{color:var(--amber)}
+.lead{font-size:clamp(18px,2.2vw,22px);color:#d6dde8;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.tags li{background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:#d6dde8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;border:2px solid var(--amber)}
+.btn.main{background:var(--amber);color:#1b1404}
+.btn.alt{color:var(--amber)}
+.btn:focus-visible,nav a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:22px;height:22px}
+.small{font-size:14px;color:var(--soft);margin-top:14px}
+.phone{justify-self:center;width:min(330px,80vw);background:#0b0f16;border-radius:38px 38px 0 0;padding:12px 12px 0;border:2px solid #39465c;border-bottom:0;box-shadow:0 0 0 8px #10151f,0 30px 80px rgba(244,182,63,.18)}
+.phone img{display:block;width:100%;border-radius:28px 28px 0 0;aspect-ratio:1080/1600;object-fit:cover;object-position:top}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-txt{padding-bottom:10px}}
+
+/* cables decorativos */
+.cables{height:14px;display:grid;grid-template-rows:repeat(4,1fr)}
+.cables i{display:block}
+.cables i:nth-child(1){background:var(--brown)}
+.cables i:nth-child(2){background:var(--blue)}
+.cables i:nth-child(3){background:#1d1d1d}
+.cables i:nth-child(4){background:repeating-linear-gradient(90deg,var(--gr) 0 18px,var(--ye) 18px 36px)}
+
+section{padding:80px 0}
+.intro{max-width:44em;color:#d6dde8;font-size:19px}
+
+/* qué aprendes */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px}
+.area{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.area svg{width:54px;height:54px;margin-bottom:12px}
+.area p{color:var(--soft);font-size:16px;margin:0}
+.area .n{display:block;font-size:44px;font-weight:800;color:var(--amber);line-height:1}
+.area .n small{font-size:16px;color:var(--soft);font-weight:600;margin-left:6px}
+
+.bars{margin-top:44px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.bars h3{margin-bottom:16px}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr) 2.5em;gap:12px;align-items:center;margin:10px 0;font-size:16px}
+.row .b{height:16px;border-radius:8px;background:var(--bg3);overflow:hidden}
+.row .b i{display:block;height:100%;border-radius:8px}
+.row strong{text-align:right}
+.extra{color:var(--soft);font-size:15px;margin:16px 0 0}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 2.5em}.row .b{grid-column:1/-1;grid-row:2}}
+
+/* cómo funciona */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:36px;counter-reset:s}
+.step{position:relative;padding:22px 22px 22px 0}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--amber);color:#1b1404;font-weight:800;font-size:20px;margin-bottom:14px}
+.step::after{content:"";position:absolute;top:44px;left:58px;right:10px;height:3px;background:var(--brown)}
+.step:last-child::after{display:none}
+.step p{color:var(--soft);font-size:16px;margin:0}
+@media(max-width:720px){.step::after{display:none}}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px;margin:40px 0 0;padding:0;list-style:none}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:none;width:26px;height:26px;margin-top:2px}
+
+/* sin anuncios */
+.promise{background:var(--amber);color:#1b1404;padding:64px 0}
+.promise h2{color:#1b1404}
+.promise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pills div{background:rgba(27,20,4,.09);border-radius:14px;padding:16px 18px;font-weight:800;font-size:19px}
+.pills div span{display:block;font-weight:400;font-size:15px}
+@media(max-width:820px){.promise .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.pills{grid-template-columns:minmax(0,1fr)}}
+
+/* preguntas */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";color:var(--amber);font-size:26px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin:0 0 18px;max-width:46em}
+.faq{max-width:860px}
+
+.warn{display:flex;gap:16px;align-items:flex-start;background:var(--bg2);border:1px solid #6b5420;border-radius:18px;padding:22px;margin-top:48px;max-width:860px}
+.warn svg{flex:none;width:34px;height:34px}
+.warn p{margin:0;color:#d6dde8}
+
+/* pie */
+footer{background:#0f141d;padding:48px 0 32px;color:var(--soft);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
+footer h3{color:var(--ink);font-size:16px}
+footer a{color:#d6dde8}
+footer p{margin:0 0 .4em}
+.copy{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;grid-column:1/-1}
+</style>
 </head>
 <body>
-  <header>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Laboratorio Eléctrico, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#232e40"/><circle cx="32" cy="27" r="16" fill="none" stroke="#f4b63f" stroke-width="5"/><path d="M35 15 25 30h7l-3 12 10-16h-7z" fill="#f4b63f"/><rect x="24" y="46" width="16" height="4" rx="2" fill="#cfd6e2"/><rect x="26" y="52" width="12" height="4" rx="2" fill="#cfd6e2"/></svg>
+      Laboratorio Eléctrico
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#aprendes">Qué aprendes</a>
+      <a href="#funciona">Cómo funciona</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero grid-bg">
     <div class="wrap">
-      <nav aria-label="Navegación principal">
-        <a class="brand" href="#inicio">Laboratorio Eléctrico</a>
-        <ul>
-          <li><a href="#temas">Temas</a></li>
-          <li><a href="#practicas">Prácticas</a></li>
-          <li><a href="#simuladores">Simuladores</a></li>
+      <div class="hero-txt">
+        <h1>Aprende electricidad montando <span>de verdad</span>, sin riesgo</h1>
+        <p class="lead">Laboratorio Eléctrico es un banco de trabajo en tu móvil. Colocas los mecanismos, tiras los cables con sus colores, pulsas Simular y ves si la lámpara luce, si el motor gira o si salta el diferencial.</p>
+        <ul class="tags">
+          <li>Viviendas</li><li>Cuadro eléctrico</li><li>Tester</li><li>Motor trifásico</li><li>REBT</li>
         </ul>
-      </nav>
+        <div class="btns">
+          <a class="btn main" href="https://play.google.com/store/apps/details?id=com.laboratorioelectrico.app">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4a.7.7 0 0 0 0-1.2L4.9 2a.6.6 0 0 0-.9.6z"/></svg>
+            Muy pronto en Google Play
+          </a>
+          <a class="btn alt" href="#aprendes">Ver qué incluye</a>
+        </div>
+        <p class="small">Gratis · Sin anuncios · Para móviles y tablets Android 8.0 o superior</p>
+      </div>
+      <div class="phone">
+        <img src="img/motor.jpg" alt="Captura de la app: lección de motor trifásico simulando, con red de 400 V, interruptor automático, diferencial, guardamotor y motor conectado en estrella" width="540" height="800">
+      </div>
     </div>
-  </header>
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap">
-        <div class="eyebrow">Aprende haciendo</div>
-        <h1>La electrónica se entiende mejor cuando la pruebas.</h1>
-        <p>Un espacio para explorar circuitos, comprender sus componentes y practicar con simuladores interactivos, sin necesidad de tener material físico.</p>
-        <a class="button" href="#temas">Explorar el laboratorio</a>
-      </div>
-    </section>
-    <section id="temas">
-      <div class="wrap">
-        <h2>Empieza por aquí</h2>
-        <p class="lead">Avanza desde las ideas básicas hasta pequeños circuitos que puedes montar y modificar.</p>
-        <div class="grid">
-          <article class="card"><span class="tag">Nivel inicial</span><h3>Electricidad básica</h3><p>Tensión, corriente, resistencia y la ley de Ohm explicadas con ejemplos.</p><a href="#practicas">Ver prácticas</a></article>
-          <article class="card"><span class="tag">Componentes</span><h3>Resistencias y LED</h3><p>Aprende a limitar la corriente y a conectar un LED con seguridad.</p><a href="#practicas">Ver prácticas</a></article>
-          <article class="card"><span class="tag">Circuitos</span><h3>Serie y paralelo</h3><p>Compara cómo se comportan las corrientes y tensiones en cada montaje.</p><a href="#simuladores">Ir a simuladores</a></article>
+  </div>
+  <div class="cables" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <section id="aprendes">
+    <div class="wrap">
+      <h2>Desde el punto de luz hasta el motor trifásico</h2>
+      <p class="intro">Pensada para estudiantes de FP de electricidad, aprendices, aficionados y cualquiera que quiera entender una instalación antes de tocarla. Todo sigue la normativa española (REBT).</p>
+
+      <div class="areas">
+        <div class="area">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="7" y="7" width="40" height="40" rx="7" fill="#e9edf3"/><rect x="16" y="13" width="22" height="28" rx="3" fill="#cfd6e2"/><rect x="22" y="18" width="10" height="14" rx="2" fill="#9aa6b8"/><circle cx="27" cy="36" r="2" fill="#9a5a2c"/></svg>
+          <span class="n">23<small>lecciones</small></span>
+          <h3>Instalaciones de vivienda</h3>
+          <p>Punto de luz, conmutada, cruzamiento, enchufes, timbre, telerruptor, programador horario, detector de movimiento, regulador, portero con abrepuertas, emergencia y termostato.</p>
+        </div>
+        <div class="area">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="4" y="12" width="46" height="30" rx="4" fill="#e9edf3"/><g fill="#2f3b4f"><rect x="9" y="20" width="7" height="14" rx="1.5"/><rect x="19" y="20" width="7" height="14" rx="1.5"/><rect x="29" y="20" width="7" height="14" rx="1.5"/><rect x="39" y="20" width="7" height="14" rx="1.5"/></g><g fill="#f4b63f"><rect x="10.5" y="22" width="4" height="5"/><rect x="20.5" y="22" width="4" height="5"/><rect x="30.5" y="22" width="4" height="5"/><rect x="40.5" y="22" width="4" height="5"/></g></svg>
+          <span class="n">17<small>lecciones</small></span>
+          <h3>El cuadro eléctrico</h3>
+          <p>IGA, diferencial, magnetotérmicos, protector de sobretensiones, circuitos C1 a C5 y del esquema unifilar al cuadro. Averías y viviendas grandes.</p>
+        </div>
+        <div class="area">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="4" width="30" height="46" rx="6" fill="#f4b63f"/><rect x="16" y="9" width="22" height="12" rx="2" fill="#1b2433"/><text x="27" y="18.5" font-size="8" font-family="monospace" fill="#8fe38f" text-anchor="middle">230</text><circle cx="27" cy="33" r="7" fill="#1b2433"/><path d="M27 33l4-5" stroke="#fff" stroke-width="2"/><circle cx="20" cy="45" r="2" fill="#c0392b"/><circle cx="34" cy="45" r="2" fill="#111"/></svg>
+          <span class="n">13<small>lecciones</small></span>
+          <h3>El tester (polímetro)</h3>
+          <p>Tensión, resistencia, continuidad, diodos, intensidad y pinza amperimétrica, con un tester que se maneja como el de verdad.</p>
+        </div>
+        <div class="area">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="5" y="12" width="44" height="28" rx="6" fill="#3d6fa8"/><circle cx="27" cy="26" r="11" fill="#1b2433"/><g fill="#cfd6e2"><path d="M27 26l2-9h-4z"/><path d="M27 26l8 5-2 3z"/><path d="M27 26l-8 5 2 3z"/></g><rect x="14" y="40" width="26" height="8" rx="2" fill="#2a3446"/><g fill="#f4b63f"><circle cx="19" cy="44" r="1.8"/><circle cx="27" cy="44" r="1.8"/><circle cx="35" cy="44" r="1.8"/></g></svg>
+          <span class="n">17<small>lecciones</small></span>
+          <h3>Motor trifásico</h3>
+          <p>Estrella y triángulo, contactor, marcha-paro, relé térmico, inversión de giro, arranque estrella-triángulo y variador de frecuencia.</p>
         </div>
       </div>
-    </section>
-    <section class="practice" id="practicas">
-      <div class="wrap">
-        <h2>Una primera práctica</h2>
-        <p class="lead">Monta una pila, una resistencia y un LED. Cambia el valor de la resistencia y observa qué ocurre con el circuito.</p>
-        <div class="steps">
-          <div class="step"><h3>1. Identifica</h3><p>Localiza la fuente, la resistencia y el LED. Fíjate en la polaridad del LED.</p></div>
-          <div class="step"><h3>2. Conecta</h3><p>Cierra un circuito completo desde el polo positivo hasta el negativo de la pila.</p></div>
-          <div class="step"><h3>3. Experimenta</h3><p>Cambia la resistencia o la tensión de la fuente y anota lo que observas.</p></div>
-        </div>
+
+      <div class="bars">
+        <h3>70 lecciones paso a paso</h3>
+        <div class="row"><span>Instalaciones de vivienda</span><div class="b"><i style="width:100%;background:#9a5a2c"></i></div><strong>23</strong></div>
+        <div class="row"><span>Cuadro eléctrico</span><div class="b"><i style="width:74%;background:#2f7fe0"></i></div><strong>17</strong></div>
+        <div class="row"><span>Motor trifásico</span><div class="b"><i style="width:74%;background:#cfd6e2"></i></div><strong>17</strong></div>
+        <div class="row"><span>Tester</span><div class="b"><i style="width:57%;background:repeating-linear-gradient(90deg,#3aa654 0 14px,#e8d23a 14px 28px)"></i></div><strong>13</strong></div>
+        <p class="extra">Además: teoría con tests (voltios, amperios, ohmios, vatios y ley de Ohm), calculadora de la sección del cable, la vivienda según el REBT y el reglamento completo dentro de la app.</p>
       </div>
-    </section>
-    <section id="simuladores">
-      <div class="wrap">
-        <h2>Simuladores para practicar</h2>
-        <p class="lead">Estas herramientas externas permiten probar circuitos en el navegador. Sus propias condiciones y funciones dependen de cada servicio.</p>
-        <div class="grid">
-          <article class="card"><h3>Wokwi</h3><p>Experimenta con Arduino y otros microcontroladores en un entorno interactivo.</p><a href="https://wokwi.com/" target="_blank" rel="noopener noreferrer">Abrir Wokwi</a></article>
-          <article class="card"><h3>PhET: construcción de circuitos</h3><p>Explora circuitos de corriente continua y observa el efecto de sus componentes.</p><a href="https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener noreferrer">Abrir simulación de PhET</a></article>
-        </div>
-        <p class="note" style="margin-top:22px"><strong>Seguridad:</strong> las simulaciones sirven para aprender conceptos. Antes de montar circuitos reales, trabaja con baja tensión y sigue las indicaciones de seguridad de tu centro.</p>
+    </div>
+  </section>
+
+  <section id="funciona" class="grid-bg">
+    <div class="wrap">
+      <h2>Como en el taller, pero en la pantalla</h2>
+      <div class="steps">
+        <div class="step"><h3>Coloca las piezas</h3><p>Lámparas, interruptores, enchufes, aparatos del cuadro y motores, dibujados como los reales.</p></div>
+        <div class="step"><h3>Tira los cables</h3><p>Con el dedo o el lápiz. Cada cable sale con su color: marrón, azul, negro o verde-amarillo.</p></div>
+        <div class="step"><h3>Pulsa Simular</h3><p>Acciona los interruptores y mira qué pasa: luce, gira, o salta la protección.</p></div>
+        <div class="step"><h3>Comprueba</h3><p>La app te dice si el montaje está bien. Si no, a buscar el fallo como haría un instalador.</p></div>
       </div>
-    </section>
-  </main>
-  <footer><div class="wrap">Laboratorio Eléctrico · Recursos educativos para aprender electrónica.</div></footer>
+      <ul class="checks">
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#f4b63f"/><path d="M7 13.5l4 4 8-9" stroke="#1b1404" stroke-width="3" fill="none"/></svg><span>El simulador detecta cortocircuitos, fugas a tierra, sobrecargas y cables del color equivocado.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#f4b63f"/><path d="M7 13.5l4 4 8-9" stroke="#1b1404" stroke-width="3" fill="none"/></svg><span>Si te atascas en una lección de montar, la pista te dice qué cable va ahora.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#f4b63f"/><path d="M7 13.5l4 4 8-9" stroke="#1b1404" stroke-width="3" fill="none"/></svg><span>Lecciones de averías: la instalación falla y tienes que encontrar por qué.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#f4b63f"/><path d="M7 13.5l4 4 8-9" stroke="#1b1404" stroke-width="3" fill="none"/></svg><span>Modo examen con montajes al azar y nota final.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#f4b63f"/><path d="M7 13.5l4 4 8-9" stroke="#1b1404" stroke-width="3" fill="none"/></svg><span>Laboratorio libre para montar lo que quieras y guardarlo.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#f4b63f"/><path d="M7 13.5l4 4 8-9" stroke="#1b1404" stroke-width="3" fill="none"/></svg><span>Zoom con dos dedos, funciona en móvil y en tablet.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="promise">
+    <div class="wrap">
+      <div>
+        <h2>Gratis, sin anuncios y sin datos</h2>
+        <p>La app no pide registrarse, no tiene publicidad, no usa internet y no recoge ningún dato personal. Tu progreso se guarda solo en tu móvil.</p>
+      </div>
+      <div class="pills">
+        <div>0 €<span>Gratis</span></div>
+        <div>0 anuncios<span>Ni banners ni vídeos</span></div>
+        <div>Sin cuenta<span>Abres y empiezas</span></div>
+        <div>Sin internet<span>Funciona sin conexión</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Necesito saber algo de electricidad?</summary><p>No. Hay un apartado de teoría desde cero y las primeras lecciones empiezan por lo más sencillo: una lámpara con su interruptor.</p></details>
+        <details><summary>¿En qué móviles funciona?</summary><p>En móviles y tablets Android con Android 8.0 o superior. Con tablet y lápiz se trabaja muy cómodo.</p></details>
+        <details><summary>¿Cuándo se podrá descargar?</summary><p>Ahora mismo está en fase de pruebas en Google Play. Saldrá para todo el público en España muy pronto, en cuanto termine esa fase.</p></details>
+        <details><summary>¿Hay versión para iPhone?</summary><p>De momento solo para Android.</p></details>
+        <details><summary>¿Sirve para estudiar FP?</summary><p>Está pensada para ello: sigue el Reglamento Electrotécnico para Baja Tensión (REBT) y lleva el reglamento completo dentro, además de un modo examen.</p></details>
+        <details><summary>¿Puedo proponer mejoras o avisar de un fallo?</summary><p>Sí, desde la propia app (menú ☰, Ayuda, Enviar comentarios) o escribiendo a laboratorioelectrico.app@gmail.com.</p></details>
+      </div>
+      <div class="warn">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 32 30H2z" fill="#f4b63f"/><path d="M18.5 10 13 20h4l-1.5 7 6-10h-4z" fill="#1b1404"/></svg>
+        <p><strong>Aviso:</strong> es una simulación educativa. En una instalación real trabaja siempre sin tensión y deja los montajes en manos de un instalador autorizado.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="cables" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<footer id="contacto">
+  <div class="wrap">
+    <div>
+      <h3>Laboratorio Eléctrico</h3>
+      <p>Monta, simula y aprende instalaciones eléctricas.</p>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <p><a href="mailto:laboratorioelectrico.app@gmail.com">laboratorioelectrico.app@gmail.com</a></p>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <p><a href="https://sites.google.com/view/laboratorio-electrico/inicio">Política de privacidad</a></p>
+    </div>
+    <p class="copy">© 2026 Félix Sánchez Azcona. Todos los derechos reservados. Android y Google Play son marcas de Google LLC.</p>
+  </div>
+</footer>
+
 </body>
 </html>
