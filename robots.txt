@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laboratorioelectrico.com/sitemap.xml
