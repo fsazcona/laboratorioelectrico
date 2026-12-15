@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laboratorio Eléctrico · App web</title>
+    <meta name="description" content="Prueba en el navegador Laboratorio Eléctrico: monta circuitos de una vivienda y simúlalos. App completa en Google Play.">
+    <style>
+        html, body { margin: 0; height: 100%; background: #141B24; overflow: hidden; }
+        #app { width: 100%; height: 100%; }
+        #cargando { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                    color: #E6ECF3; font-family: system-ui, sans-serif; gap: 14px; }
+        #cargando .barra { width: 180px; height: 4px; background: #33404F; border-radius: 2px; overflow: hidden; }
+        #cargando .barra i { display: block; width: 40%; height: 100%; background: #F2B33D; animation: ir 1.1s infinite ease-in-out; }
+        @keyframes ir { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+        #cargando small { color: #8A97A8; }
+    </style>
+</head>
+<body>
+<div id="cargando">
+    <div style="font-size: 22px; font-weight: 600;">Laboratorio Eléctrico</div>
+    <div class="barra"><i></i></div>
+    <small>Cargando la app…</small>
+    <noscript>Hace falta JavaScript para usar la demo.</noscript>
+</div>
+<div id="app"></div>
+<script>
+    // Si el navegador es antiguo (sin WebAssembly GC), se avisa en vez de dejar la pantalla en blanco.
+    window.addEventListener('error', function () {
+        var c = document.getElementById('cargando');
+        if (c) c.querySelector('small').textContent = 'Este navegador no puede abrir la app. Prueba con Chrome, Edge, Firefox o Safari actualizados.';
+    });
+    new MutationObserver(function (_, o) {
+        if (document.querySelector('#app canvas, #app *')) { var c = document.getElementById('cargando'); if (c) c.remove(); o.disconnect(); }
+    }).observe(document.getElementById('app'), { childList: true, subtree: true });
+</script>
+<script src="laboratorio.js"></script>
+</body>
+</html>
