@@ -41,6 +41,10 @@ nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--bg3)}
 @media(max-width:720px){nav{display:none}}
+.go{margin-left:12px;background:var(--amber);color:#1b1404;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:12px;font-size:15px;white-space:nowrap}
+.go:hover{filter:brightness(1.08)}.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:720px){.go{margin-left:auto}}
+.btn.big{min-height:60px;font-size:20px;padding:0 30px}
 
 /* portada */
 .hero{padding:56px 0 0;overflow:hidden}
@@ -163,6 +167,7 @@ footer p{margin:0 0 .4em}
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <a class="go" href="app/">Entrar al curso →</a>
   </div>
 </header>
 
@@ -171,19 +176,19 @@ footer p{margin:0 0 .4em}
     <div class="wrap">
       <div class="hero-txt">
         <h1>Aprende electricidad montando <span>de verdad</span>, sin riesgo</h1>
-        <p class="lead">Laboratorio Eléctrico es un banco de trabajo en tu móvil. Colocas los mecanismos, tiras los cables con sus colores, pulsas Simular y ves si la lámpara luce, si el motor gira o si salta el diferencial.</p>
+        <p class="lead">Laboratorio Eléctrico es un curso práctico con banco de trabajo, en tu ordenador o en tu móvil. Colocas los mecanismos, tiras los cables con sus colores, pulsas Simular y ves si la lámpara luce, si el motor gira o si salta el diferencial.</p>
         <ul class="tags">
           <li>Viviendas</li><li>Cuadro eléctrico</li><li>Tester</li><li>Motor trifásico</li><li>REBT</li>
         </ul>
         <div class="btns">
-          <a class="btn main" href="app/">Usar la app en el navegador</a>
+          <a class="btn main big" href="app/">Entrar al curso gratis →</a>
           <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.laboratorioelectrico.app">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4a.7.7 0 0 0 0-1.2L4.9 2a.6.6 0 0 0-.9.6z"/></svg>
             Muy pronto en Google Play
           </a>
           <a class="btn alt" href="#aprendes">Ver qué incluye</a>
         </div>
-        <p class="small">Gratis · Sin anuncios · Para móviles y tablets Android 8.0 o superior</p>
+        <p class="small">Gratis · Sin registrarte · Funciona en el navegador. También en app para Android 8.0 o superior.</p>
       </div>
       <div class="phone">
         <img src="img/motor.jpg" alt="Captura de la app: lección de motor trifásico simulando, con red de 400 V, interruptor automático, diferencial, guardamotor y motor conectado en estrella" width="540" height="800">
@@ -259,7 +264,8 @@ footer p{margin:0 0 .4em}
     <div class="wrap">
       <div>
         <h2>Gratis, sin anuncios y sin datos</h2>
-        <p>La app no pide registrarse, no tiene publicidad, no usa internet y no recoge ningún dato personal. Tu progreso se guarda solo en tu móvil.</p>
+        <p>La app no pide registrarse, no tiene publicidad, no usa internet y no recoge ningún dato personal. Tu progreso se guarda solo en tu dispositivo.</p>
+        <a class="btn big" href="app/" style="background:#1b1404;color:#f4b63f;border-color:#1b1404">Entrar al curso gratis →</a>
       </div>
       <div class="pills">
         <div>0 €<span>Gratis</span></div>
