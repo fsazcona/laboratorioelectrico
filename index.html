@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorio Eléctrico · Simulador de instalaciones eléctricas (REBT)</title>
-<meta name="claude:search" content="Página web de presentación de la app Android Laboratorio Eléctrico, un simulador educativo para aprender instalaciones eléctricas de vivienda, cuadro eléctrico, polímetro y motor trifásico según el REBT. Muestra una captura del móvil, lo que se aprende, cómo funciona, preguntas frecuentes y contacto. Estilo oscuro con amarillo de bombilla y colores de cable.">
-<meta name="description" content="Aprende electricidad montando de verdad, sin riesgo: instalaciones de vivienda, automatismos, cuadro eléctrico, placas solares, tester y motor trifásico según el REBT. App Android gratis y sin anuncios.">
+<meta name="claude:search" content="Página web de presentación de la app Android Laboratorio Eléctrico, un simulador educativo para aprender instalaciones eléctricas de vivienda, automatismos, cuadro eléctrico, placas solares y coche eléctrico, polímetro y motor trifásico según el REBT, con un apartado para cablear una vivienda completa en su plano. Muestra una captura del móvil, lo que se aprende, cómo funciona, preguntas frecuentes y contacto. Estilo oscuro con amarillo de bombilla y colores de cable.">
+<meta name="description" content="Aprende electricidad montando de verdad, sin riesgo: instalaciones de vivienda, automatismos, cuadro eléctrico, placas solares, tester, motor trifásico y una casa entera para cablear, según el REBT. App Android gratis y sin anuncios.">
 <meta property="og:title" content="Laboratorio Eléctrico">
 <meta property="og:description" content="Monta, simula y aprende instalaciones eléctricas en tu móvil.">
 <meta property="og:image" content="https://laboratorioelectrico.com/img/cabecera.jpg">
@@ -84,6 +84,10 @@ section{padding:80px 0}
 .area svg{width:54px;height:54px;margin-bottom:12px}
 .area p{color:var(--soft);font-size:16px;margin:0}
 .area .n{display:block;font-size:44px;font-weight:800;color:var(--amber);line-height:1}
+.area.casa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin-top:18px;border-color:var(--amber)}
+.area.casa svg{width:84px;height:84px;margin:0}
+.area.casa .sobre{display:block;font-size:14px;font-weight:700;color:var(--amber);margin-bottom:4px}
+@media(max-width:820px){.area.casa{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .area .n small{font-size:16px;color:var(--soft);font-weight:600;margin-left:6px}
 
 .bars{margin-top:44px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
@@ -143,7 +147,7 @@ footer p{margin:0 0 .4em}
   "@type": "WebApplication",
   "name": "Laboratorio Eléctrico",
   "url": "https://laboratorioelectrico.com/app/",
-  "description": "Simulador para aprender electricidad montando sin riesgo: instalaciones de vivienda, automatismos, cuadro eléctrico, placas solares y coche eléctrico, tester y motor trifásico según el REBT, con modo examen y cálculo de cables.",
+  "description": "Simulador para aprender electricidad montando sin riesgo: instalaciones de vivienda, automatismos, cuadro eléctrico, placas solares y coche eléctrico, tester y motor trifásico según el REBT, con una vivienda completa para cablear en su plano, modo examen y cálculo de cables.",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Navegador web",
   "browserRequirements": "Navegador actualizado con WebAssembly (Chrome, Edge, Firefox o Safari)",
@@ -241,6 +245,15 @@ footer p{margin:0 0 .4em}
           <h3>Motor trifásico</h3>
           <p>Estrella y triángulo, contactor, marcha-paro, relé térmico, inversión de giro, arranque estrella-triángulo y variador de frecuencia.</p>
         </div>
+      </div>
+      <div class="area casa">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="4" y="4" width="46" height="46" rx="4" fill="#1b2433"/><path d="M6 6h42v42H6zM6 25h14M27 25h21M30 6v12M30 36v12" fill="none" stroke="#e9edf3" stroke-width="3"/><path d="M14 40V16h6" fill="none" stroke="#b5642f" stroke-width="2.4"/><path d="M17 41h19" fill="none" stroke="#2f7fe0" stroke-width="2.4"/><circle cx="22" cy="15" r="4.5" fill="#f4b63f"/><rect x="10" y="35" width="9" height="9" rx="1.5" fill="#e9edf3"/><rect x="35" y="35" width="9" height="9" rx="2" fill="#e9edf3"/><g fill="#2f3b4f"><rect x="11.5" y="37" width="2.4" height="5"/><rect x="15" y="37" width="2.4" height="5"/><circle cx="38" cy="39.5" r="1.1"/><circle cx="41" cy="39.5" r="1.1"/></g></svg>
+        <div>
+          <span class="sobre">La casa entera</span>
+          <h3>Diseña tu vivienda</h3>
+          <p>Un piso completo en plano, sin un solo cable puesto: dos dormitorios, pasillo, baño, cocina y salón. Cablea el cuadro, las cajas de registro, las luces y los enchufes, cada circuito con su grosor de cable, y simúlalo para ver si está bien montado.</p>
+        </div>
+        <a class="btn main" href="app/">Probarlo →</a>
       </div>
 
       <div class="bars">
