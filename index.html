@@ -77,8 +77,9 @@ section{padding:80px 0}
 .intro{max-width:44em;color:#d6dde8;font-size:19px}
 
 /* qué aprendes */
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-@media(max-width:960px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.areas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:36px}
+.areas .area{grid-column:span 3}.areas .area:nth-child(-n+3){grid-column:span 4}
+@media(max-width:960px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas .area,.areas .area:nth-child(-n+3){grid-column:auto}.areas .area:last-child{grid-column:1/-1}}
 @media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
 .area{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
 .area svg{width:54px;height:54px;margin-bottom:12px}
@@ -228,10 +229,16 @@ footer p{margin:0 0 .4em}
           <p>IGA, diferencial, magnetotérmicos, protector de sobretensiones, circuitos C1 a C5 y del esquema unifilar al cuadro. Averías y viviendas grandes.</p>
         </div>
         <div class="area">
-          <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="42" cy="11" r="6" fill="#f4b63f"/><path d="M6 34 14 14h22l-8 20z" fill="#2f5d9a"/><path d="M15 24h17M11 29h17M20 14l-6 20M28 14l-6 20" stroke="#cfd6e2" stroke-width="1.3"/><rect x="34" y="26" width="14" height="22" rx="3" fill="#e9edf3"/><path d="M42 30l-4 7h4l-2 6 6-8h-4l2-5z" fill="#3aa654"/><path d="M41 48v3" stroke="#e9edf3" stroke-width="2"/></svg>
-          <span class="n">8<small>lecciones</small></span>
-          <h3>Placas solares y coche eléctrico</h3>
-          <p>Autoconsumo con placas, inversor y contador, y el punto de recarga del coche eléctrico en casa con su circuito propio.</p>
+          <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="43" cy="11" r="6" fill="#f4b63f"/><path d="M6 38 15 16h26l-8 22z" fill="#2f5d9a"/><path d="M12 24h25M9 31h26M23.500 16l-8.500 22M32 16l-8 22" stroke="#cfd6e2" stroke-width="1.3"/><path d="M20 38v9M12 48h16" stroke="#9aa6b8" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="n">5<small>lecciones</small></span>
+          <h3>Placas solares</h3>
+          <p>Autoconsumo: placas e inversor, protecciones, contador que vierte a la red y antivertido. Y una avería.</p>
+        </div>
+        <div class="area">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="40" y="6" width="11" height="18" rx="2.500" fill="#e9edf3"/><path d="M46.500 8.500l-4 7h3l-1 6 4.500-8h-3l1.500-5z" fill="#3aa654"/><path d="M45 24c0 7 7 5 6 10-.5 2.500-3 2.500-5 2.500" stroke="#f4b63f" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M10 32l6-10h15l7 10z" fill="#2f7fe0"/><rect x="3" y="31" width="43" height="12" rx="4.500" fill="#2f7fe0"/><path d="M14 31l4-6.500h5V31zM25 31v-6.500h4.500L34 31z" fill="#cfe6fb"/><g fill="#1b2433" stroke="#9aa6b8" stroke-width="1.500"><circle cx="13" cy="43" r="5"/><circle cx="36" cy="43" r="5"/></g></svg>
+          <span class="n">3<small>lecciones</small></span>
+          <h3>Coche eléctrico</h3>
+          <p>El punto de recarga en casa: su circuito propio (C13), el diferencial tipo A y una avería del cargador.</p>
         </div>
         <div class="area">
           <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="4" width="30" height="46" rx="6" fill="#f4b63f"/><rect x="16" y="9" width="22" height="12" rx="2" fill="#1b2433"/><text x="27" y="18.5" font-size="8" font-family="monospace" fill="#8fe38f" text-anchor="middle">230</text><circle cx="27" cy="33" r="7" fill="#1b2433"/><path d="M27 33l4-5" stroke="#fff" stroke-width="2"/><circle cx="20" cy="45" r="2" fill="#c0392b"/><circle cx="34" cy="45" r="2" fill="#111"/></svg>
@@ -261,7 +268,8 @@ footer p{margin:0 0 .4em}
         <div class="row"><span>Instalaciones básicas</span><div class="b"><i style="width:100%;background:#9a5a2c"></i></div><strong>18</strong></div>
         <div class="row"><span>Automatismos</span><div class="b"><i style="width:50%;background:#e07b2f"></i></div><strong>9</strong></div>
         <div class="row"><span>Cuadro eléctrico</span><div class="b"><i style="width:94%;background:#2f7fe0"></i></div><strong>17</strong></div>
-        <div class="row"><span>Placas solares y coche</span><div class="b"><i style="width:44%;background:#f4b63f"></i></div><strong>8</strong></div>
+        <div class="row"><span>Placas solares</span><div class="b"><i style="width:28%;background:#f4b63f"></i></div><strong>5</strong></div>
+        <div class="row"><span>Coche eléctrico</span><div class="b"><i style="width:17%;background:#3aa654"></i></div><strong>3</strong></div>
         <div class="row"><span>Tester</span><div class="b"><i style="width:72%;background:repeating-linear-gradient(90deg,#3aa654 0 14px,#e8d23a 14px 28px)"></i></div><strong>13</strong></div>
         <div class="row"><span>Motor trifásico</span><div class="b"><i style="width:94%;background:#cfd6e2"></i></div><strong>17</strong></div>
         <p class="extra">Además: teoría con tests (voltios, amperios, ohmios, vatios y ley de Ohm), calculadora de la sección del cable, la vivienda según el REBT y el reglamento completo dentro de la app.</p>
